@@ -100,6 +100,33 @@
       "inLanguage": "ko-KR"
     }
     {{- end }}
+    {{- if and .IsPage (eq .Section "services") }},
+    {
+      "@type": "Service",
+      "@id": "{{ .Permalink }}#service",
+      "name": {{ .Title | jsonify | safeJS }},
+      "serviceType": {{ .Title | jsonify | safeJS }},
+      "description": {{ ($desc | plainify) | jsonify | safeJS }},
+      "url": "{{ .Permalink }}",
+      "provider": { "@id": "https://interpiad.com/#organization" },
+      "areaServed": { "@type": "Country", "name": "대한민국" }
+    }
+    {{- with .Params.faq }},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ $.Permalink }}#faq",
+      "mainEntity": [
+        {{- range $i, $f := . }}{{ if $i }},{{ end }}
+        {
+          "@type": "Question",
+          "name": {{ $f.q | jsonify | safeJS }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ $f.a | jsonify | safeJS }} }
+        }
+        {{- end }}
+      ]
+    }
+    {{- end }}
+    {{- end }}
   ]
 }
 </script>
