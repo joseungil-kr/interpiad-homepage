@@ -1,0 +1,45 @@
+{{ define "main" }}
+<article class="not-found">
+  <div class="wrap not-found__inner">
+    <p class="eyebrow">404 · PAGE NOT FOUND</p>
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p class="not-found__desc">주소가 바뀌었거나 삭제된 페이지입니다. 주소를 다시 확인하시거나, 아래 링크에서 필요한 페이지를 찾아보세요.</p>
+
+    <div class="not-found__actions">
+      <a class="btn btn--brass" href="{{ "/" | relURL }}">홈으로 이동</a>
+      <a class="btn btn--outline" href="{{ "services/" | relURL }}">서비스 전체 보기</a>
+    </div>
+
+    <nav class="not-found__links" aria-label="자주 찾는 페이지">
+      <h2>자주 찾는 페이지</h2>
+      <ul>
+        <li>
+          <a href="{{ "services/" | relURL }}">서비스</a>
+          <span>네이버 블로그·웹문서·카페·플레이스 상위노출, 홈페이지 제작, AI 검색 최적화까지 9개 서비스</span>
+        </li>
+        <li>
+          <a href="{{ "services/geo-aeo/" | relURL }}">AI 검색 최적화 (GEO·AEO)</a>
+          <span>챗GPT·제미나이 같은 AI 검색이 사이트를 답변의 근거로 인용하도록 문장 구조와 데이터를 정비합니다</span>
+        </li>
+        <li>
+          <a href="{{ "contact/" | relURL }}">문의하기</a>
+          <span>전화 010-2490-0555 · 이메일 interpiad@gmail.com</span>
+        </li>
+        <li>
+          <a href="{{ "tools/apps/" | relURL }}">무료 업무도구</a>
+          <span>PDF·이미지·계산기·마케팅 등 회원가입 없이 쓰는 무료 웹 도구</span>
+        </li>
+        <li>
+          <a href="{{ "tools/" | relURL }}">무료 업무서식</a>
+          <span>견적서·근로계약서·거래명세표·간이영수증 5종, A4 인쇄와 PDF 저장</span>
+        </li>
+        <li>
+          <a href="{{ "blog/" | relURL }}">블로그</a>
+          <span>온라인 마케팅과 검색 노출에 관한 실무 글</span>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</article>
+{{ end }}
