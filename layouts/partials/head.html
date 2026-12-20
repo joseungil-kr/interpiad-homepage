@@ -2,10 +2,11 @@
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-4296739080031121">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $pageTitle := .Params.seo_title | default .Title -}}
 {{- if eq .Kind "404" -}}
 <title>페이지를 찾을 수 없습니다 | 인터피아드</title>
 {{- else -}}
-<title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ .Title }} | 인터피아드{{ end }}</title>
+<title>{{ if or .IsHome (strings.Contains $pageTitle "인터피아드") }}{{ $pageTitle }}{{ else }}{{ $pageTitle }} | 인터피아드{{ end }}</title>
 {{- end -}}
 {{- $desc := .Params.description | default .Params.summary | default .Params.intro -}}
 {{- if eq .Kind "404" -}}
@@ -39,7 +40,7 @@
 {{- else if .Params.hero.bg_image -}}
   {{- $ogImage = .Params.hero.bg_image | absURL -}}
 {{- end -}}
-{{- $ogTitle := .Params.og_title | default .Title -}}
+{{- $ogTitle := .Params.og_title | default $pageTitle -}}
 {{- if eq .Kind "404" -}}{{- $ogTitle = "페이지를 찾을 수 없습니다" -}}{{- end -}}
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $ogTitle }}">
@@ -65,13 +66,14 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["LocalBusiness", "ProfessionalService"],
+      "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
       "@id": "{{ "https://interpiad.com/#organization" }}",
       "name": "인터피아드",
+      "alternateName": "Interpiad",
       "url": "https://interpiad.com/",
       "logo": "{{ "images/logo/logo.png" | absURL }}",
       "image": "{{ "images/logo/logo.png" | absURL }}",
-      "description": "{{ .Site.Params.description }}",
+      "description": {{ .Site.Params.description | jsonify | safeJS }},
       "telephone": "{{ .Site.Params.phone }}",
       "email": "{{ .Site.Params.email }}",
       "address": {
@@ -81,8 +83,27 @@
         "addressRegion": "경기도",
         "addressCountry": "KR"
       },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "{{ .Site.Params.phone }}",
+        "email": "{{ .Site.Params.email }}",
+        "contactType": "customer service",
+        "areaServed": "KR",
+        "availableLanguage": ["ko"]
+      },
+      "areaServed": { "@type": "Country", "name": "대한민국" },
       "foundingDate": "2002",
-      "priceRange": "$$"
+      "priceRange": "$$",
+      "knowsAbout": ["온라인 마케팅", "네이버 블로그 상위노출", "네이버 플레이스 마케팅", "웹문서 SEO", "홈페이지 제작", "AI 검색 최적화(GEO·AEO)"],
+      "sameAs": ["https://blog.naver.com/interpiad"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://interpiad.com/#website",
+      "url": "https://interpiad.com/",
+      "name": "인터피아드",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://interpiad.com/#organization" }
     }
     {{- if and .IsPage (eq .Section "blog") }},
     {
