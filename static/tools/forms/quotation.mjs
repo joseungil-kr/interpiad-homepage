@@ -61,6 +61,5 @@ export function quotationHTML() {
         <tr><th scope="row">TEL</th><td>${field('phone', '담당자 전화번호', 24)}</td><th scope="row">H.P</th><td>${field('mobile', '담당자 휴대전화번호', 24)}</td><th scope="row">FAX</th><td>${field('fax', '담당자 팩스번호', 24)}</td></tr>
       </tbody>
     </table>
-    <footer class="quotation-footer">금액과 거래 조건을 확인한 뒤 사용하세요.</footer>
   </section>`;
 }
