@@ -1718,3 +1718,15 @@ h1, h2, h3 {
   white-space: pre;
   overflow-wrap: normal;
 }
+
+/* ---- header: keep all top-level items on one line (desktop) ---- */
+@media (min-width: 1081px) {
+  .site-nav { gap: 24px; }
+  .site-nav ul { gap: 24px; align-items: center; }
+  .site-nav a:not(.btn), .nav-dropdown summary { font-size: 0.95rem; white-space: nowrap; }
+  .site-nav__cta { padding: 13px 20px; white-space: nowrap; }
+}
+@media (min-width: 1081px) and (max-width: 1260px) {
+  .site-nav, .site-nav ul { gap: 16px; }
+  .site-nav a:not(.btn), .nav-dropdown summary { font-size: 14px; }
+}
