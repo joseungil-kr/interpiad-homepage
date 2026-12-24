@@ -1,0 +1,46 @@
+{{ define "main" }}
+<article class="service-detail landing faq-page">
+  <div class="wrap service-detail__inner">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="{{ "/" | relURL }}">홈</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
+
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="service-detail__summary">{{ . }}</p>{{ end }}
+
+    <div class="prose reveal">
+      {{ .Content }}
+    </div>
+
+    {{ $groups := slice }}
+    {{ range .Params.faq }}
+      {{ if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}
+    {{ end }}
+    <div class="faq-page__groups">
+    {{ range $groups }}
+      <section class="faq-group" aria-label="{{ . }}">
+        <h2>{{ . }}</h2>
+        <dl class="faq-list">
+          {{ range where $.Params.faq "group" . }}
+          <div class="faq-item">
+            <dt>{{ .q }}</dt>
+            <dd>{{ .a }}</dd>
+          </div>
+          {{ end }}
+        </dl>
+      </section>
+    {{ end }}
+    </div>
+
+    <div class="service-detail__cta">
+      <a class="btn btn--brass" href="{{ "/diagnosis/" | relURL }}">무료 AI 검색 노출 간이 진단 신청</a>
+      <a class="btn btn--outline" href="{{ "/" | relURL }}#contact">상담 문의</a>
+      <a class="btn btn--outline" href="tel:{{ replace .Site.Params.phone "-" "" }}">전화 {{ .Site.Params.phone }}</a>
+      <a class="btn btn--outline" href="mailto:{{ .Site.Params.email }}">이메일 문의</a>
+    </div>
+  </div>
+</article>
+{{ end }}

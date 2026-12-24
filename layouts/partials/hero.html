@@ -8,35 +8,31 @@
       <h1 class="hero__headline">{{ .Params.hero.headline }}</h1>
       <p class="hero__sub">{{ .Params.hero.sub }}</p>
       <div class="hero__cta">
-        <a class="btn btn--brass" href="#contact">{{ .Params.hero.cta_primary }}</a>
-        <a class="btn btn--outline" href="#services">{{ .Params.hero.cta_secondary }}</a>
+        <a class="btn btn--brass" href="{{ .Params.hero.cta_primary_url | default "#contact" }}">{{ .Params.hero.cta_primary }}</a>
+        <a class="btn btn--outline" href="{{ .Params.hero.cta_secondary_url | default "#services" }}">{{ .Params.hero.cta_secondary }}</a>
       </div>
+      <p class="hero__contact">
+        <span>전화 상담 <a href="tel:{{ replace .Site.Params.phone "-" "" }}">{{ .Site.Params.phone }}</a></span>
+        <span>이메일 <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></span>
+      </p>
     </div>
 
-    <div class="hero__demo" id="hero-demo" role="img" aria-label="검색창에 인터피아드를 입력하면 검색 결과 1위로 인터피아드가 노출되는 모습을 보여주는 그래픽">
+    <div class="hero__panel" aria-label="AI 검색 노출 간이 진단 5항목">
       <div class="hero__demo-chrome" aria-hidden="true">
         <span class="hero__demo-dot"></span>
         <span class="hero__demo-dot"></span>
         <span class="hero__demo-dot"></span>
       </div>
-
-      <div class="search-box">
-        <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <span class="search-box__text" id="search-typed"></span><span class="search-box__cursor" id="search-cursor"></span>
-      </div>
-
-      <ol class="rank-list" id="rank-list" data-query="{{ .Params.hero.search_query }}">
-        {{ range $i, $item := .Params.hero.rank_items }}
-        <li class="rank-item{{ if $item.brand }} rank-item--brand{{ end }}" data-brand="{{ $item.brand }}">
-          <span class="rank-item__num">{{ add $i 1 }}</span>
-          <span class="rank-item__name">{{ $item.name }}</span>
-          {{ if $item.brand }}<span class="rank-item__badge">우리 회사</span>{{ end }}
-        </li>
-        {{ end }}
-      </ol>
+      <p class="hero__panel-title">AI 검색 노출 간이 진단 5항목</p>
+      <p class="hero__panel-note">인터피아드가 자사 사이트에 먼저 적용한 항목을 기준으로 점검합니다.</p>
+      <ul class="hero__checks">
+        <li><strong>AI 답변 인용</strong><span>챗GPT·퍼플렉시티에 업종 질문 5개를 던져 인용 여부를 확인합니다.</span></li>
+        <li><strong>robots.txt AI 봇 허용</strong><span>GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot·Google-Extended</span></li>
+        <li><strong>JSON-LD 오류 점검</strong><span>Organization·Service·FAQPage·Article 4종</span></li>
+        <li><strong>정적 HTML 본문 노출</strong><span>스크립트 없이도 핵심 문장이 HTML에 있는지 봅니다.</span></li>
+        <li><strong>NAP 일치</strong><span>상호·주소·전화번호가 홈페이지와 플레이스에서 같은지 확인합니다.</span></li>
+      </ul>
+      <a class="hero__panel-link" href="{{ "/diagnosis/" | relURL }}">무료 간이 진단 자세히 보기 →</a>
     </div>
   </div>
 </section>

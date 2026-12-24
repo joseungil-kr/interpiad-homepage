@@ -4,7 +4,7 @@
 <section class="it-free-tool" aria-labelledby="it-heading">
  <div class="it-container">
   <nav class="it-breadcrumb" aria-label="현재 위치"><a href="/">인터피아드</a><span aria-hidden="true">/</span><a href="/tools/apps/">무료 업무도구</a><span aria-hidden="true">/</span><span>{{ .Params.shortTitle }}</span></nav>
-  <div class="it-hero"><p class="it-kicker">INTERPIAD · FREE WEB TOOLS</p><h1 id="it-heading">{{ .Title }}</h1><p>{{ .Description }}</p>
+  <div class="it-hero"><p class="it-kicker">무료 업무도구 · 가입·설치 없음</p><h1 id="it-heading">{{ .Title }}</h1><p>{{ .Description }}</p>
    <div class="it-trust"><span>설치·가입 없음</span><span>무료 사용</span><span>{{ if .Params.remoteData }}입력값 로컬 처리 · 환율 API 조회{{ else }}내 기기에서 직접 처리{{ end }}</span></div>
   </div>
   <div class="it-layout">
@@ -12,6 +12,13 @@
    <aside class="it-aside" aria-label="다른 무료 서비스"><h2>함께 쓰는 무료 서비스</h2><a href="/tools/apps/">다른 무료 업무도구 보기</a><a href="/tools/">거래명세표·견적서·영수증</a><p>입력한 파일은 별도 업로드 기능 없이 방문자 기기의 브라우저에서 처리합니다. {{ if .Params.remoteData }}환율 정보 조회에는 외부 공개 환율 API를 사용합니다.{{ end }}</p></aside>
   </div>
   <section class="it-guide"><h2>{{ .Params.guideTitle | default "도구 이용 안내" }}</h2>{{ .Content }}</section>
+  <aside class="it-consult" aria-label="맞춤형 업무도구·홈페이지 제작 문의">
+   <p class="it-consult__eyebrow">업무에 맞춘 도구가 필요하신가요?</p>
+   <h2>맞춤형 업무도구와 AI 친화 홈페이지 제작</h2>
+   <p>이 무료 도구로 처리하지 못하는 반복 업무는 회사 양식에 맞춘 웹도구로 만들 수 있습니다. 홈페이지는 SEO·AEO·GEO를 처음부터 탑재해 제작하며, 무료 AI 검색 노출 간이 진단도 함께 진행합니다.</p>
+   <p class="it-consult__actions"><a class="btn btn--brass" href="/services/web-build/">홈페이지 제작 보기</a><a class="btn btn--outline" href="/services/geo-aeo/">AI 검색 최적화 (GEO·AEO)</a><a class="btn btn--outline" href="/diagnosis/">무료 간이 진단</a></p>
+   <p class="it-consult__contact">전화 <a href="tel:{{ replace .Site.Params.phone "-" "" }}">{{ .Site.Params.phone }}</a> · 이메일 <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
+  </aside>
   <nav class="it-bottom-nav" aria-label="도구 이동"><a href="/tools/apps/">← 무료 업무도구 목록</a><a href="/tools/">무료 업무서식 5종</a></nav>
  </div>
 </section>

@@ -11,5 +11,13 @@
       {{ partial "service-card.html" (dict "page" $s "delay" (printf "%.2fs" (mul (mod $i 4) 0.08))) }}
       {{ end }}
     </ul>
+
+    <p class="services__more">
+      <a href="{{ "services/" | relURL }}">서비스 전체 보기</a>
+      <span aria-hidden="true">·</span>
+      <a href="{{ "services/seo-website/" | relURL }}">SEO 홈페이지 제작</a>
+      <span aria-hidden="true">·</span>
+      <a href="{{ "diagnosis/" | relURL }}">무료 AI 검색 노출 간이 진단</a>
+    </p>
   </div>
 </section>

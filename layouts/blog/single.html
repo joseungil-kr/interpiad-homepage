@@ -28,6 +28,20 @@
       {{ .Content }}
     </div>
 
+    {{- if strings.HasSuffix .File.BaseFileName "-website" }}
+    <section class="post-cta" aria-label="홈페이지 제작·AI 검색 최적화 안내">
+      <p class="post-cta__eyebrow">인터피아드 안내</p>
+      <h2>검색과 AI 답변에서 문의가 들어오는 홈페이지</h2>
+      <p>새 홈페이지를 검색에 맞춰 처음부터 설계하거나, 보유한 사이트를 AI 검색에 맞게 정비할 수 있습니다. 소상공인 1,000원 홈페이지와 별도로, SEO·AEO·GEO를 탑재한 홈페이지 제작과 무료 간이 진단을 안내합니다.</p>
+      <div class="post-cta__actions">
+        <a class="btn btn--brass" href="{{ "services/web-build/" | relURL }}">홈페이지 제작 보기</a>
+        <a class="btn btn--outline" href="{{ "services/geo-aeo/" | relURL }}">AI 검색 최적화 (GEO·AEO)</a>
+        <a class="btn btn--outline" href="{{ "diagnosis/" | relURL }}">무료 AI 검색 노출 간이 진단</a>
+      </div>
+      <p class="post-cta__contact">전화 <a href="tel:{{ replace .Site.Params.phone "-" "" }}">{{ .Site.Params.phone }}</a> · 이메일 <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
+    </section>
+    {{- end }}
+
     {{ $related := where (where site.RegularPages "Section" "blog") "Permalink" "ne" .Permalink }}
     {{ with (index .Params.categories 0) }}
       {{ $cat := . }}

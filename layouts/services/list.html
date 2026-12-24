@@ -14,6 +14,16 @@
       {{ partial "service-card.html" (dict "page" $s "delay" (printf "%.2fs" (mul (mod $i 4) 0.08))) }}
       {{ end }}
     </ul>
+
+    <div class="services-links reveal">
+      <h2>전용 페이지</h2>
+      <ul class="services-links__list">
+        <li><a href="{{ "services/seo-website/" | relURL }}"><strong>SEO 홈페이지 제작</strong><span>신규 구축과 리뉴얼에서 SEO·AEO·GEO를 처음부터 설계하는 전용 페이지</span></a></li>
+        <li><a href="{{ "diagnosis/" | relURL }}"><strong>무료 AI 검색 노출 간이 진단</strong><span>회사명, 홈페이지 주소, 업종만 알려 주시면 5항목을 점검합니다</span></a></li>
+        <li><a href="{{ "cases/" | relURL }}"><strong>구축·운영 사례</strong><span>직접 운영하는 사이트에 적용한 SEO·AEO·GEO 기술 요소</span></a></li>
+        <li><a href="{{ "faq/" | relURL }}"><strong>자주 묻는 질문</strong><span>SEO·AEO·GEO 제작, 비용, 기간, 순위 보장 여부를 한곳에 정리했습니다</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 {{ end }}

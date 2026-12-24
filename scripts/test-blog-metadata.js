@@ -6,7 +6,7 @@ const decode = value => value.replace(/&#(x[0-9a-f]+|\d+);/gi, (_, code) => Stri
 function check(html, label, ga4 = false) {
   const blocks = [...html.matchAll(/<script\b[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/g)];
   const nodes = blocks.flatMap(block => JSON.parse(block[1])['@graph'] || []);
-  const article = nodes.find(node => node['@type'] === 'BlogPosting');
+  const article = nodes.find(node => node['@type'] === 'BlogPosting' || (Array.isArray(node['@type']) && node['@type'].includes('BlogPosting')));
   assert(article, `${label}: missing BlogPosting`);
   assert.equal(article.headline, decode(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]).replace(/<[^>]*>/g, '').trim(), label);
   assert.equal(article.description, decode(html.match(/<meta\b[^>]*name\s*=\s*["']?description["']?\s+content\s*=\s*"([^"]*)"/)[1]), label);

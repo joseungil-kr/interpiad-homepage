@@ -3,3 +3,6 @@
 /* Category navigation on a stand-alone static tool page */
 .site-head nav a[aria-current="page"]{color:#087b70;font-weight:850;text-decoration:underline;text-underline-offset:6px}
 @media(max-width:640px){.head-row{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.site-head nav{width:100%;justify-content:space-between}}
+
+.guide .related + .related{margin-top:14px}
+.guide .related a{white-space:normal}

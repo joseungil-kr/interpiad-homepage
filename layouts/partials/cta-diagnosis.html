@@ -1,0 +1,19 @@
+<section class="diag-band" id="diagnosis" aria-labelledby="diag-band-title">
+  <div class="wrap diag-band__inner">
+    <div class="diag-band__copy reveal">
+      <p class="eyebrow eyebrow--light">{{ .Params.diagnosis_band.eyebrow }}</p>
+      <h2 id="diag-band-title">{{ .Params.diagnosis_band.title }}</h2>
+      <p>{{ .Params.diagnosis_band.body }}</p>
+      <div class="diag-band__actions">
+        <a class="btn btn--brass" href="{{ "/diagnosis/" | relURL }}">무료 AI 검색 노출 간이 진단 신청</a>
+        <a class="btn btn--outline" href="tel:{{ replace .Site.Params.phone "-" "" }}">전화 {{ .Site.Params.phone }}</a>
+        <a class="btn btn--outline" href="mailto:{{ .Site.Params.email }}">이메일 문의</a>
+      </div>
+    </div>
+    <ul class="diag-band__card reveal" style="--reveal-delay: 0.1s">
+      {{ range .Params.diagnosis_band.items }}
+      <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+  </div>
+</section>

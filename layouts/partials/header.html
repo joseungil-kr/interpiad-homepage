@@ -13,23 +13,34 @@
 
     <nav class="site-nav" id="site-nav">
       <ul>
-        <li><a href="{{ "/" | relURL }}#about">회사소개</a></li>
+        <li>
+          <details class="nav-dropdown">
+            <summary>회사소개</summary>
+            <ul class="nav-dropdown__menu">
+              <li><a href="{{ "/" | relURL }}#about">회사소개</a></li>
+              <li><a href="{{ "cases/" | relURL }}"{{ if eq .RelPermalink "/cases/" }} aria-current="page"{{ end }}>구축·운영 사례</a></li>
+              <li><a href="{{ "faq/" | relURL }}"{{ if eq .RelPermalink "/faq/" }} aria-current="page"{{ end }}>자주 묻는 질문</a></li>
+              <li><a href="{{ "/" | relURL }}#whyus">인터피아드의 강점</a></li>
+            </ul>
+          </details>
+        </li>
         <li>
           <details class="nav-dropdown">
             <summary>서비스</summary>
             <ul class="nav-dropdown__menu">
               <li><a href="{{ "services/" | relURL }}">서비스 전체 보기</a></li>
+              <li><a href="{{ "services/seo-website/" | relURL }}"{{ if eq .RelPermalink "/services/seo-website/" }} aria-current="page"{{ end }}>SEO 홈페이지 제작</a></li>
               {{ range (where site.RegularPages "Section" "services").ByWeight }}
               <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
               {{ end }}
             </ul>
           </details>
         </li>
+        <li><a class="site-nav__accent" href="{{ "diagnosis/" | relURL }}"{{ if eq .RelPermalink "/diagnosis/" }} aria-current="page"{{ end }}>무료 진단</a></li>
         <li><a href="{{ "blog/" | relURL }}">블로그</a></li>
         <li><a href="{{ "tools/apps/" | relURL }}"{{ if or (eq .RelPermalink "/tools/apps/") (eq .Params.toolCategory "apps") }} aria-current="page"{{ end }}>무료 업무도구</a></li>
         <li><a href="{{ "tools/" | relURL }}"{{ if and (eq .Section "tools") (ne .RelPermalink "/tools/apps/") (ne .Params.toolCategory "apps") }} aria-current="page"{{ end }}>무료 업무서식</a></li>
         <li><a href="{{ "lecture/" | relURL }}"{{ if eq .Section "lecture" }} aria-current="page"{{ end }}>강의·교육</a></li>
-        <li><a href="{{ "/" | relURL }}#whyus">강점</a></li>
         <li><a href="{{ "/" | relURL }}#contact">문의하기</a></li>
       </ul>
       <a class="btn btn--brass site-nav__cta" href="{{ "/" | relURL }}#contact">상담 문의</a>
