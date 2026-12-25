@@ -4,6 +4,7 @@ categories: ["웹 마케팅"]
 summary: "개인 PT 및 헬스 트레이너가 구글 로컬 검색에서 우위를 점하기 위한 필수 홈페이지 제작 전략과 실전 팁을 제공합니다."
 date: 2026-10-03
 weight: 74
+noindex: true
 ---
 
 <div id="aeo-direct-answer">

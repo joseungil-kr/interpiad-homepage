@@ -4,6 +4,7 @@ categories: ["웹 마케팅"]
 summary: "자동차 정비 및 수리 업체의 온라인 마케팅 경쟁력을 높이는 홈페이지 네이버 상위노출 전략을 심층적으로 다룹니다."
 date: 2026-09-30
 weight: 75
+noindex: true
 ---
 
 <div id="aeo-direct-answer">

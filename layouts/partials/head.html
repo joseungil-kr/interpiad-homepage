@@ -28,6 +28,9 @@
 <meta name="robots" content="noindex, follow">
 {{- else }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if partial "is-noindex.html" . }}
+<meta name="robots" content="noindex,follow">
+{{- end }}
 {{- end }}
 <meta name="naver-site-verification" content="b94045537826b965cbc8fcd50c30954a2c8c07d9" />
 

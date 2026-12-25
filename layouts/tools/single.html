@@ -52,9 +52,8 @@
 <header class="toolbar">
  <div class="toolbar-info"><p class="eyebrow">설치·회원가입 없이 무료 사용</p><h1>{{ .Title }}</h1><p>{{ .Params.intro }}</p></div>
  <nav class="toolbar-nav" aria-label="서식 작업">
-  <a href="/tools/">무료 서식 5종</a>
+  <a href="/tools/">무료 서식 4종</a>
   <a href="/tools/manual-invoice/"{{ if eq .Params.form "invoice" }} aria-current="page"{{ end }}>거래명세표 A4 가로</a>
-  <a href="/tools/manual-invoice-vertical/"{{ if eq .Params.form "invoice-vertical" }} aria-current="page"{{ end }}>거래명세표 A4 세로</a>
   <a href="/tools/simple-receipt/"{{ if eq .Params.form "receipt" }} aria-current="page"{{ end }}>간이영수증</a>
   <a href="/tools/quotation/"{{ if eq .Params.form "quotation" }} aria-current="page"{{ end }}>견적서</a>
   <a href="/tools/employment-contract/"{{ if eq .Params.form "employment-contract" }} aria-current="page"{{ end }}>근로계약서</a>

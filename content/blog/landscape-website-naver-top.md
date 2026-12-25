@@ -4,6 +4,7 @@ categories: ["웹 마케팅"]
 summary: "조경 및 정원 관리 업체의 홈페이지 제작이 네이버 검색 상위노출에 어떤 효과를 가져오는지 구체적인 사례와 데이터로 알아봅니다."
 date: 2026-09-28
 weight: 71
+noindex: true
 ---
 
 <div id="aeo-direct-answer">

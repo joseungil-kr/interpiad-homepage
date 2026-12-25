@@ -4,6 +4,7 @@ categories: ["웹 마케팅"]
 summary: "거주청소·특수청소 업체가 서브도메인으로 부담 없이 시작해 키워드 노출을 늘리고, 독립 도메인으로 확장하는 단계별 광고 전략을 소개합니다."
 date: 2026-09-27
 weight: 79
+noindex: true
 ---
 
 <div id="aeo-direct-answer">

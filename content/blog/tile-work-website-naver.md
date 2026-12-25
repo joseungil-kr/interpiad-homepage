@@ -4,6 +4,7 @@ categories: ["웹 마케팅"]
 summary: "타일 시공 업체를 위한 네이버 검색 상위노출 최적화 방법과 매출 상승을 이끄는 홈페이지 구축 노하우를 공개합니다."
 date: 2026-09-29
 weight: 73
+noindex: true
 ---
 
 <div id="aeo-direct-answer">

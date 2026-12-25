@@ -4,6 +4,7 @@ categories: ["웹 마케팅"]
 summary: "이사청소 업체가 월 2만원으로 20개 동네 검색어를 선점하는 방법과, 동별 키워드 페이지로 문의를 늘리는 구조를 설명합니다."
 date: 2026-10-03
 weight: 78
+noindex: true
 ---
 
 <div id="aeo-direct-answer">

@@ -1,0 +1,3 @@
+{{- $noindex := false -}}
+{{- with .Params.noindex -}}{{- $noindex = true -}}{{- end -}}
+{{- return $noindex -}}

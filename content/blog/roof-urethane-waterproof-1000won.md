@@ -4,6 +4,7 @@ categories: ["웹 마케팅"]
 summary: "옥상 우레탄 방수 업체가 독립 도메인으로 브랜드를 구축하고 지역 키워드 노출로 방수 시공 문의를 확보하는 방법을 다룹니다."
 date: 2026-10-03
 weight: 105
+noindex: true
 ---
 
 <div id="aeo-direct-answer">
