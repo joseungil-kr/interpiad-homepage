@@ -761,6 +761,7 @@ h1, h2, h3 {
   color: var(--ink-text);
   font-size: 1.05rem;
   margin-bottom: 20px;
+  overflow-wrap: anywhere;
 }
 .prose p:last-child { margin-bottom: 0; }
 .prose h2 {
@@ -813,6 +814,7 @@ h1, h2, h3 {
   color: var(--ink-text);
   font-size: 1.02rem;
   margin-bottom: 8px;
+  overflow-wrap: anywhere;
 }
 .prose a {
   color: var(--brass-deep);

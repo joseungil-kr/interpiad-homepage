@@ -18,7 +18,9 @@
     {{ with .Params.hero_buttons }}
     <div class="landing__actions">
       {{ range . }}
-      <a class="btn {{ .style | default "btn--brass" }}" href="{{ .href }}">{{ .label }}</a>
+      {{- $href := .href | default "" -}}
+      {{- $safe := or (hasPrefix $href "tel:") (hasPrefix $href "mailto:") (hasPrefix $href "http://") (hasPrefix $href "https://") (hasPrefix $href "/") (hasPrefix $href "#") -}}
+      <a class="btn {{ .style | default "btn--brass" }}" href="{{ if $safe }}{{ $href | safeURL }}{{ else }}#{{ end }}">{{ .label }}</a>
       {{ end }}
     </div>
     {{ end }}
