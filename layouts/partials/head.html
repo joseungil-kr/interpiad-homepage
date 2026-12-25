@@ -122,6 +122,8 @@
       "description": {{ ($desc | plainify) | jsonify | safeJS }},
       {{ with .Params.author }}
       "author": {{ . | jsonify | safeJS }},
+      {{ else }}
+      "author": { "@type": "Organization", "@id": "https://interpiad.com/#organization", "name": "인터피아드", "url": "https://interpiad.com/" },
       {{ end }}
       "url": "{{ .Permalink }}",
       "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
@@ -147,6 +149,20 @@
       "url": "{{ .Permalink }}",
       "provider": { "@id": "https://interpiad.com/#organization" },
       "areaServed": { "@type": "Country", "name": "대한민국" }
+      {{- with .Params.service_offers }},
+      "offers": [
+        {{- range $i, $o := . }}{{ if $i }},{{ end }}
+        {
+          "@type": "Offer",
+          "name": {{ $o.name | jsonify | safeJS }},
+          "description": {{ $o.description | jsonify | safeJS }},
+          "price": "{{ $o.price }}",
+          "priceCurrency": "KRW",
+          "url": "{{ $.Permalink }}"
+        }
+        {{- end }}
+      ]
+      {{- end }}
     }
     {{- end }}
     {{- with .Params.faq }},

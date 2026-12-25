@@ -6,7 +6,8 @@ date: 2026-10-14
 weight: 7
 author:
   "@type": Organization
-  name: "인터피아드 AI 사무실 웹개발 담당"
+  "@id": "https://interpiad.com/#organization"
+  name: "인터피아드"
   url: "https://interpiad.com/"
 ---
 홈페이지 문의가 어디서 들어왔는지 확인하려면 문의 완료 이벤트를 설정하고, GA4 트래픽 획득 보고서에서 세션 소스·매체별 주요 이벤트를 확인하세요. 같은 기간의 실제 접수 기록과 대조해야 누락·중복을 확인할 수 있으며, 전화 버튼 클릭만으로 실제 문의를 판단할 수는 없습니다.

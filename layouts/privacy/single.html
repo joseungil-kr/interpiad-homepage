@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="service-detail landing privacy-page">
+  <div class="wrap service-detail__inner">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="{{ "/" | relURL }}">홈</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
+
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="service-detail__summary">{{ . }}</p>{{ end }}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{ end }}

@@ -19,7 +19,7 @@
    <p class="it-consult__actions"><a class="btn btn--brass" href="/services/web-build/">홈페이지 제작 보기</a><a class="btn btn--outline" href="/services/geo-aeo/">AI 검색 최적화 (GEO·AEO)</a><a class="btn btn--outline" href="/diagnosis/">무료 간이 진단</a></p>
    <p class="it-consult__contact">전화 <a href="tel:{{ replace .Site.Params.phone "-" "" }}">{{ .Site.Params.phone }}</a> · 이메일 <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
   </aside>
-  <nav class="it-bottom-nav" aria-label="도구 이동"><a href="/tools/apps/">← 무료 업무도구 목록</a><a href="/tools/">무료 업무서식 5종</a></nav>
+  <nav class="it-bottom-nav" aria-label="도구 이동"><a href="/tools/apps/">← 무료 업무도구 목록</a><a href="/tools/">무료 업무서식 4종</a></nav>
  </div>
 </section>
 {{ if in (slice "pdf-merge-split" "image-to-pdf") .Params.toolKey }}<script src="{{ "tools/pdf-compress/vendor/pdf-lib.min.js" | relURL }}" defer></script>{{ end }}

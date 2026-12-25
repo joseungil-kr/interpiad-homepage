@@ -14,6 +14,7 @@ faq:
     a: "표시한 URL 수와 구조화 데이터 종류는 2026년 12월 24일 라이브 사이트에서 직접 확인한 값입니다. 검색 순위나 문의 건수처럼 변동하는 수치는 적지 않았습니다."
   - q: "우리 사이트도 사례로 올려 주나요?"
     a: "고객 동의가 있으면 공개 범위를 정해 추가합니다. 기본적으로 고객사 이름, 주소, 수치는 공개하지 않습니다."
+lastmod: 2026-12-24T21:07:54+09:00
 ---
 
 <div id="aeo-direct-answer">구축·운영 사례에는 무엇이 정리되어 있나요? 인터피아드가 직접 운영하는 6개 사이트(interpiad.com, hongbo.interpiad.com, nalmada.net, event.nalmada.net, bohumcase.com, dongbiz.com)에 실제로 적용한 robots.txt AI 봇 허용, llms.txt, JSON-LD 구조화 데이터, 사이트맵을 2026년 12월 24일 기준으로 확인해 정리했습니다.</div>

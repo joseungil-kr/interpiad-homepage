@@ -4,6 +4,20 @@ seo_title: "AI 검색 최적화 (GEO·AEO) | SEO·AEO·GEO 홈페이지 제작"
 icon: "geo-aeo"
 summary: "챗GPT·제미나이·퍼플렉시티 같은 AI 검색이 사이트를 답변의 근거로 인용하도록 문장 구조와 데이터를 정비합니다. SEO vs AEO vs GEO 비교표, 포함 기술 세팅 12항목, 업종별 질문 예시, 규모별 표준 일정, 패키지 가격을 정리했습니다."
 weight: 1
+lastmod: 2026-12-25
+service_offers:
+  - name: "AI 검색 노출 간이 진단 (5항목)"
+    price: "0"
+    description: "현재 상태를 5항목으로 점검합니다. 방문 없이 전화·이메일로 진행합니다. 무료."
+  - name: "스타트 (GEO·AEO 기초 세팅)"
+    price: "330000"
+    description: "기존 홈페이지는 그대로 두고 검색엔진과 AI가 읽는 기술 항목만 정비합니다. 33만 원(VAT 포함)."
+  - name: "스탠다드 (AI 최적화 홈페이지 1차 구축)"
+    price: "180000"
+    description: "정적·다중 페이지 1차 약 200페이지를 설계·제작합니다. 180만 원(VAT 별도)."
+  - name: "그로스 (5일 주기 확장 + 월 관리)"
+    price: "550000"
+    description: "5일 주기로 신규 페이지를 쌓으면서 색인과 AI 인용을 다시 측정합니다. 월 55만 원(VAT 별도·최소 3개월)."
 faq:
   - q: "GEO와 AEO는 무엇이 다른가요?"
     a: "GEO(Generative Engine Optimization)는 챗GPT·제미나이처럼 답변을 만들어 내는 검색에서 인용되는 것을 목표로 하고, AEO(Answer Engine Optimization)는 검색 결과 상단의 즉답형 답변이나 리치 결과에 채택되는 것을 목표로 합니다. 실제 작업에서는 두 가지를 함께 다룹니다."
