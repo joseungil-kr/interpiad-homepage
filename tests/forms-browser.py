@@ -16,7 +16,7 @@ def check(name, condition):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('FORM_TEST_CHROMIUM'), args=['--no-sandbox'])
-    for slug, mode, rows in [('manual-invoice', 'invoice', 15), ('manual-invoice-vertical', 'invoice-vertical', 10), ('simple-receipt', 'receipt', 15)]:
+    for slug, mode, rows in [('manual-invoice', 'invoice', 15), ('simple-receipt', 'receipt', 15)]:
         page = browser.new_page(viewport={'width': 1440, 'height': 1100})
         errors, sent = [], []
         page.on('pageerror', lambda err: errors.append(str(err)))
@@ -35,14 +35,14 @@ with sync_playwright() as p:
 
         check(f'{mode}: self canonical', page.locator('link[rel=canonical]').get_attribute('href') == f'https://interpiad.com/tools/{slug}/')
         check(f'{mode}: two copies and {rows} rows each', page.locator('.slip').count() == 2 and page.locator('.item-table tbody tr').count() == rows * 2)
-        for key, value in {'supplier': '출력 테스트', 'supplierAddress': '경기 안산시 상록구 반석로 54 2층', 'supplierNo': '000-00-00000', 'buyer': '문서 확인', ('buyerPhone' if mode == 'invoice-vertical' else 'buyerContact'): '검수', 'item-0-name': '테스트 품목', 'item-0-qty': '3', 'item-0-price': '10,000'}.items():
+        for key, value in {'supplier': '출력 테스트', 'supplierAddress': '경기 안산시 상록구 반석로 54 2층', 'supplierNo': '000-00-00000', 'buyer': '문서 확인', 'buyerContact': '검수', 'item-0-name': '테스트 품목', 'item-0-qty': '3', 'item-0-price': '10,000'}.items():
             page.locator(f'[data-field="{key}"]').fill(value)
-        check(f'{mode}: exact mirroring', page.locator('[data-mirror=supplier]').inner_text() == '출력 테스트' and page.locator('[data-mirror=buyerPhone]' if mode == 'invoice-vertical' else '[data-mirror=buyerContact]').inner_text() == '검수')
+        check(f'{mode}: exact mirroring', page.locator('[data-mirror=supplier]').inner_text() == '출력 테스트' and page.locator('[data-mirror=buyerContact]').inner_text() == '검수')
         check(f'{mode}: grouped price', page.locator('[data-field=item-0-price]').input_value() == '10,000')
         check(f'{mode}: empty amount', page.locator('[data-calc=item-1-amount]').first.inner_text() == '')
         if mode != 'receipt':
             check(f'{mode}: Korean totals', page.locator('[data-amount-korean]').all_text_contents() == ['삼만원 정 (₩30,000)'] * 2)
-        for other in ['manual-invoice', 'manual-invoice-vertical', 'simple-receipt']:
+        for other in ['manual-invoice', 'simple-receipt']:
             check(f'{mode}: navigation to {other}', page.locator(f'.toolbar-nav a[href="/tools/{other}/"]').count() == 1)
         check(f'{mode}: calculation 30,000', page.locator('[data-calc=supply]').first.inner_text() == '30,000')
         page.locator(f'[data-field=item-{rows-1}-qty]').fill('2')
@@ -113,8 +113,8 @@ with sync_playwright() as p:
     check('tools: descriptive alternative text', bool(hero.get_attribute('alt')))
     check('tools: image has intrinsic dimensions', hero.get_attribute('width') == '1672' and hero.get_attribute('height') == '941')
     check('tools: image loaded', hero.evaluate('(img) => img.complete && img.naturalWidth === 1672'))
-    check('tools: exactly five form cards', tools_page.locator('.tools-card').count() == 5)
-    for slug in ['manual-invoice', 'manual-invoice-vertical', 'simple-receipt']:
+    check('tools: exactly four form cards', tools_page.locator('.tools-card').count() == 4)
+    for slug in ['manual-invoice', 'simple-receipt']:
         preview = tools_page.locator(f'.tools-preview a[href="/tools/{slug}/"] img')
         preview.scroll_into_view_if_needed()
         preview.evaluate('(img) => img.decode()')
@@ -122,12 +122,13 @@ with sync_playwright() as p:
         check(f'tools: {slug} thumbnail accessible', len(preview.get_attribute('alt')) > 15)
         check(f'tools: {slug} whole form retained', preview.evaluate('(img) => getComputedStyle(img).objectFit === "contain" && Math.abs(img.getBoundingClientRect().width / img.getBoundingClientRect().height - img.naturalWidth / img.naturalHeight) < .01'))
 
-    check('tools: distinct accessible form links', tools_page.locator('.tools-card .btn .sr-only').count() == 5)
+    check('tools: distinct accessible form links', tools_page.locator('.tools-card .btn .sr-only').count() == 4)
     check('tools: hero used for social image', 'business-forms-desk.jpg' in tools_page.locator('meta[property="og:image"]').get_attribute('content'))
+    check('tools: no vertical invoice card', tools_page.locator('.tools-card a[href="/tools/manual-invoice-vertical/"]').count() == 0)
     for width in [1440, 768, 390, 320]:
         tools_page.set_viewport_size({'width': width, 'height': 1000})
         check(f'tools: no overflow at {width}px', tools_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'))
-        check(f'tools: previews fit at {width}px', tools_page.locator('.tools-preview img').evaluate_all('(images) => images.length === 5 && images.every(img => {const r=img.getBoundingClientRect(); const p=img.parentElement.getBoundingClientRect(); return r.width > 100 && r.height > 100 && r.width <= p.width && r.height <= p.height;})'))
+        check(f'tools: previews fit at {width}px', tools_page.locator('.tools-preview img').evaluate_all('(images) => images.length === 4 && images.every(img => {const r=img.getBoundingClientRect(); const p=img.parentElement.getBoundingClientRect(); return r.width > 100 && r.height > 100 && r.width <= p.width && r.height <= p.height;})'))
 
         check(f'tools: image visible at {width}px', hero.is_visible() and hero.bounding_box()['width'] > 200)
         tools_page.screenshot(path=str(OUT / f'tools-{width}.png'), full_page=True)
@@ -151,11 +152,13 @@ with sync_playwright() as p:
 ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 sitemap = ET.fromstring(urllib.request.urlopen(BASE + '/sitemap.xml').read())
 rss = ET.fromstring(urllib.request.urlopen(BASE + '/index.xml').read())
-for slug in ['manual-invoice', 'manual-invoice-vertical', 'simple-receipt']:
+for slug in ['manual-invoice', 'simple-receipt']:
     url = f'https://interpiad.com/tools/{slug}/'
     check(f'{slug}: in sitemap', url in [e.text for e in sitemap.findall('sm:url/sm:loc', ns)])
     check(f'{slug}: in RSS', url in [e.text for e in rss.findall('channel/item/link')])
     item = next(e for e in rss.findall('channel/item') if e.findtext('link') == url)
     check(f'{slug}: RSS has guide and contact', '11,000원' in item.findtext('description') and '010-2490-0555' in item.findtext('description'))
+check('manual-invoice-vertical: not in sitemap', 'https://interpiad.com/tools/manual-invoice-vertical/' not in [e.text for e in sitemap.findall('sm:url/sm:loc', ns)])
+check('manual-invoice-vertical: not in RSS', 'https://interpiad.com/tools/manual-invoice-vertical/' not in [e.text for e in rss.findall('channel/item/link')])
 (OUT / 'checks.json').write_text(json.dumps(checks, ensure_ascii=False, indent=2))
 print(json.dumps({'passed':len(checks), 'checks':checks, 'artifacts':str(OUT)}, ensure_ascii=False))

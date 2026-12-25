@@ -17,7 +17,7 @@ with sync_playwright() as p:
  for key,value in {'name':'SYNTHETIC Customer A','address':'Synthetic Address 54','phone':'000-0000-0000','registration':'000-00-00000'}.items():page.locator('#customer-editor [name='+key+']').fill(value)
  page.locator('#customer-editor button').click();page.locator('#customers').click();page.get_by_role('heading',name='SYNTHETIC Customer A').last.wait_for()
  customer=a.request.get(BASE+'/api/customers').json()[-1];check('customer created',customer['name']=='SYNTHETIC Customer A')
- for slug in ['manual-invoice','manual-invoice-vertical','simple-receipt','quotation','employment-contract']:
+ for slug in ['manual-invoice','simple-receipt','quotation','employment-contract']:
   page.goto(BASE+'/tools/'+slug+'/?customer='+customer['id']);page.wait_for_selector('#print-root [data-field]');page.wait_for_timeout(500)
   if slug!='employment-contract':check(slug+' auto fill',page.locator('[data-field=buyer]').input_value()=='SYNTHETIC Customer A')
   page.remove_listener('dialog',dialog_handler) if 'dialog_handler' in locals() else None

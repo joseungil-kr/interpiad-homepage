@@ -15,7 +15,7 @@ from pypdf import PdfReader
 BASE = os.environ.get('FORM_TEST_BASE', 'http://127.0.0.1:8765').rstrip('/')
 OUT = pathlib.Path(os.environ.get('FORM_TEST_OUT', '/tmp/interpiad-forms-qa')) / 'responsive'
 OUT.mkdir(parents=True, exist_ok=True)
-SLUGS = ['manual-invoice', 'manual-invoice-vertical', 'simple-receipt', 'quotation', 'employment-contract']
+SLUGS = ['manual-invoice', 'simple-receipt', 'quotation', 'employment-contract']
 WIDTHS = [320, 360, 384, 412, 690, 768, 1024, 1199, 1200, 1440]
 checks = []
 
@@ -159,7 +159,7 @@ def run_form(browser, slug):
             pdf = PdfReader(path)
             check(slug + ' PDF one page', len(pdf.pages) == 1)
             text = re.sub(r'\s+', '', ''.join(p.extract_text() for p in pdf.pages))
-            copies = 2 if slug in SLUGS[:3] else 1
+            copies = 2 if slug in ['manual-invoice', 'simple-receipt'] else 1
             check(slug + ' PDF label retained in every copy', text.count(marker) == copies, {'expected': copies, 'actual': text.count(marker)})
             w, h = float(pdf.pages[0].mediabox.width), float(pdf.pages[0].mediabox.height)
             check(slug + ' A4 dimensions and orientation', abs(min(w,h)-595)<3 and abs(max(w,h)-842)<3 and (w>h)==(slug=='manual-invoice'))

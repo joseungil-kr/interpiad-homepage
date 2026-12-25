@@ -6,9 +6,9 @@ let passed = 0;
 const formScript=fs.readFileSync('static/tools/forms/korean-money.mjs','utf8').replace(/^export /gm,'')+'\n'+
  fs.readFileSync('static/tools/forms/forms.js','utf8').replace(/^import .*korean-money\.mjs['"];?\s*$/m,'');
 const check = (label, value) => { assert.ok(value, label); passed++; };
-for (const [slug, mode] of [['manual-invoice','invoice'],['manual-invoice-vertical','invoice-vertical'],['simple-receipt','receipt']]) {
- const rows=mode==='invoice-vertical'?10:15;
- const contactKey=mode==='invoice-vertical'?'buyerPhone':'buyerContact';
+for (const [slug, mode] of [['manual-invoice','invoice'],['simple-receipt','receipt']]) {
+ const rows=15;
+ const contactKey='buyerContact';
  const html = fs.readFileSync(`public/tools/${slug}/index.html`,'utf8');
  const dom = new JSDOM(html,{url:`https://interpiad.com/tools/${slug}/`,runScripts:'outside-only'});
  const w=dom.window,d=w.document; w.confirm=()=>true;w.print=()=>{w.printed=true;};
@@ -30,12 +30,7 @@ for (const [slug, mode] of [['manual-invoice','invoice'],['manual-invoice-vertic
  check(mode+' address mirror',el('[data-mirror="supplierAddress"]').textContent==='경기 안산시 상록구 반석로 54 2층');
  fill('item-'+(rows-1)+'-name','마지막 품목');
  check(mode+' last item mirror',el('[data-mirror="item-'+(rows-1)+'-name"]').textContent==='마지막 품목');
- if(mode==='invoice-vertical'){
-  fill('buyerNo','000-00-00000');
-  check('vertical registration mirror',el('[data-mirror="buyerNo"]').textContent==='000-00-00000');
-  check('vertical party tables',d.querySelectorAll('.vertical-party-table').length===2);
- }
- for(const other of ['manual-invoice','manual-invoice-vertical','simple-receipt'])check(mode+' nav '+other,!!el('.toolbar-nav a[href="/tools/'+other+'/"]'));
+ for(const other of ['manual-invoice','simple-receipt'])check(mode+' nav '+other,!!el('.toolbar-nav a[href="/tools/'+other+'/"]'));
  fill('item-0-qty','3');fill('item-0-price','10,000');
  check(`${mode} numeric format`,calc('supply')==='30,000');
  fill('item-'+(rows-1)+'-qty','2');fill('item-'+(rows-1)+'-price','500');
@@ -93,6 +88,9 @@ for (const [slug, mode] of [['manual-invoice','invoice'],['manual-invoice-vertic
  for(const file of ['public/sitemap.xml','public/index.xml','public/tools/index.xml'])check(`${slug} ${file}`,fs.readFileSync(file,'utf8').includes(`https://interpiad.com/tools/${slug}/`));
  dom.window.close();blank.window.close();
 }
+check('manual-invoice-vertical page removed from build',!fs.existsSync('public/tools/manual-invoice-vertical/index.html'));
+check('manual-invoice-vertical absent from sitemap and feeds',['public/sitemap.xml','public/index.xml','public/tools/index.xml'].every(file=>!fs.readFileSync(file,'utf8').includes('/tools/manual-invoice-vertical/')));
+check('manual-invoice-vertical 301 redirect',/^\/tools\/manual-invoice-vertical\/ https:\/\/interpiad\.com\/tools\/manual-invoice\/ 301$/m.test(fs.readFileSync('public/_redirects','utf8')));
 for(const file of ['public/index.html','public/tools/index.html']){
  const dom=new JSDOM(fs.readFileSync(file,'utf8'));
  const link=dom.window.document.querySelector('.site-footer a[href="/tools/"]');
@@ -100,10 +98,10 @@ for(const file of ['public/index.html','public/tools/index.html']){
   const toolsLink=dom.window.document.querySelector('.site-footer a[href="/tools/apps/"]');
   check(`${file} footer free tools link`,toolsLink&&toolsLink.textContent==='무료 업무도구');
  if(file==='public/tools/index.html'){
-  check('tools five cards',dom.window.document.querySelectorAll('.tools-card').length===5);
+  check('tools four cards',dom.window.document.querySelectorAll('.tools-card').length===4);
   check('tools CSS content version prevents stale layout',/tools-index\.css\?v=[0-9a-f]{64}$/.test(dom.window.document.querySelector('link[href*=\"tools-index.css\"]').href));
   const previews=[...dom.window.document.querySelectorAll('.tools-card .tools-preview img')];
-  check('tools five distinct previews',previews.length===5&&new Set(previews.map(img=>img.src)).size===5);
+  check('tools four distinct previews',previews.length===4&&new Set(previews.map(img=>img.src)).size===4);
   for(const img of previews){
    check('tools preview dimensions and alt',Number(img.width)>0&&Number(img.height)>0&&img.alt.length>15);
    check('tools preview lazy decoding',img.getAttribute('loading')==='lazy'&&img.getAttribute('decoding')==='async');
@@ -112,7 +110,7 @@ for(const file of ['public/index.html','public/tools/index.html']){
    check('tools preview source exists',fs.existsSync('public'+img.getAttribute('src')));
   }
 
-  for(const slug of ['manual-invoice','manual-invoice-vertical','simple-receipt'])check('tools card '+slug,!!dom.window.document.querySelector('.tools-card a[href="/tools/'+slug+'/"]'));
+  for(const slug of ['manual-invoice','simple-receipt'])check('tools card '+slug,!!dom.window.document.querySelector('.tools-card a[href="/tools/'+slug+'/"]'));
  }
  dom.window.close();
 }

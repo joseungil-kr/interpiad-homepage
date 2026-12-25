@@ -15,7 +15,7 @@ with sync_playwright() as p:
  status=page.request.get(BASE+'/api/auth-status');check('readiness API',status.status==200 and status.json()['providers']=={'google':False,'naver':False,'kakao':False})
  check('mock login unavailable',page.request.post(BASE+'/api/test-login',data={'account':'alpha'}).status==404)
  check('private storage fails closed without DB',page.request.get(BASE+'/api/documents').status==503)
- for slug in ['manual-invoice','manual-invoice-vertical','simple-receipt','quotation','employment-contract']:
+ for slug in ['manual-invoice','simple-receipt','quotation','employment-contract']:
   check(slug+' public HTTP 200',page.goto(BASE+'/tools/'+slug+'/').status==200);page.wait_for_selector('#print-root [data-field]');check(slug+' anonymous editor',page.locator('#print-form').is_enabled())
  check('no page errors',not errors);b.close()
 (OUT/'checks.json').write_text(json.dumps({'base':BASE,'passed':len(checks),'checks':checks},ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps({'passed':len(checks)}))
