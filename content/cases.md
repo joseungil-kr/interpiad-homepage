@@ -6,7 +6,7 @@ type: "landing"
 layout: "single"
 url: "/cases/"
 eyebrow: "PORTFOLIO"
-summary: "인터피아드가 운영하는 사이트 16곳과 고객 구축 사례 1곳(하수구빨리치료)입니다. 첫 화면과 검색·AI 노출 설정을 함께 보실 수 있습니다."
+summary: "인터피아드 구축 사례입니다. 첫 화면 디자인과 구성, 검색·AI 노출 설정을 함께 보실 수 있습니다. 제작 문의는 010-2490-0555 또는 interpiad@gmail.com으로 연락해 주세요."
 lastmod: 2026-12-26T12:50:00+09:00
 portfolio_sites:
   - slug: "interpiad"
