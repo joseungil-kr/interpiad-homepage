@@ -7,12 +7,10 @@
 -}}
 {{- $catLabel := dict "marketing" "마케팅·포털" "life" "생활·정보" "commerce" "커머스·전문" "case" "구축 사례" -}}
 
-{{ with .Params.direct_answer }}<div id="aeo-direct-answer" class="pf-answer">{{ . }}</div>{{ end }}
-
 <section class="pf" aria-labelledby="pf-heading">
   <div class="pf__head">
-    <h2 id="pf-heading">{{ len $sites }}곳의 실제 화면과 확인된 기술 요소</h2>
-    <p class="pf__meta">{{ .Params.measured }} 라이브 실측 · 카테고리를 눌러 골라 보세요</p>
+    <h2 id="pf-heading">{{ len $sites }}곳의 실제 화면과 검색·AI 노출 설정</h2>
+    <p class="pf__meta">카테고리를 눌러 골라 보세요</p>
   </div>
 
   <div class="pf-filter" role="group" aria-label="포트폴리오 카테고리 필터">
@@ -34,7 +32,7 @@
         <h3 class="pf-card__name">{{ $s.name }}</h3>
         <p class="pf-card__domain">{{ $s.domain }}</p>
         <p class="pf-card__tag">{{ $s.tag }}</p>
-        <ul class="pf-card__badges" aria-label="확인된 SEO·AEO 요소">
+        <ul class="pf-card__badges" aria-label="적용된 SEO·AEO 요소">
           <li>robots.txt {{ $s.robots_badge }}</li>
           <li>llms.txt {{ if $s.llms }}있음{{ else }}없음{{ end }}</li>
           <li>sitemap {{ $s.sitemap }} URL</li>
@@ -54,7 +52,7 @@
   </div>
 
   <h2 class="pf-compare__title" id="pf-compare">한눈에 비교하는 {{ len $sites }}개 사이트</h2>
-  <p class="pf__meta">2026년 12월 26일 라이브 조회 값 · 사이트 이름을 누르면 해당 사이트로 이동합니다</p>
+  <p class="pf__meta">사이트 이름을 누르면 해당 사이트로 이동합니다</p>
   <div class="pf-table-wrap" tabindex="0" role="region" aria-label="사이트별 SEO·AEO 요소 비교표 (가로로 넘겨 볼 수 있습니다)">
     <table class="pf-table">
       <thead>
