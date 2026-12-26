@@ -1,5 +1,5 @@
 {{ define "main" }}
-<article class="service-detail landing">
+<article class="service-detail landing{{ if .Params.portfolio_sites }} landing--portfolio{{ end }}">
   <div class="wrap service-detail__inner">
     <nav class="breadcrumb" aria-label="현재 위치">
       <a href="{{ "/" | relURL }}">홈</a>
@@ -24,6 +24,8 @@
       {{ end }}
     </div>
     {{ end }}
+
+    {{ if .Params.portfolio_sites }}{{ partial "portfolio.html" . }}{{ end }}
 
     <div class="prose">
       {{ .Content }}

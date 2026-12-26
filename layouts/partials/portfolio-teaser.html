@@ -1,0 +1,27 @@
+{{- $cases := site.GetPage "/cases/" -}}
+{{- with $cases -}}
+{{- $sites := .Params.portfolio_sites -}}
+{{- $picked := slice "interpiad" "haetsalzip" "18440644" "go8275" -}}
+<section class="pf-home" id="portfolio" aria-labelledby="pf-home-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">PORTFOLIO</p>
+      <h2 id="pf-home-title">직접 운영·구축한 사이트 {{ len $sites }}곳, 실제 화면 그대로</h2>
+      <p class="section-head__sub">라이브 첫 화면 스크린샷과 robots.txt·llms.txt·사이트맵·JSON-LD 실측 결과를 {{ .Params.measured }} 기준으로 공개합니다.</p>
+    </div>
+    <ul class="pf-home__grid">
+      {{ range $sites }}
+      {{ if in $picked .slug }}
+      <li class="pf-home__item reveal">
+        <a href="{{ "/cases/" | relURL }}#site-{{ .slug }}">
+          <span class="pf-home__shot"><img src="{{ printf "images/portfolio/%s.webp" .slug | relURL }}" alt="{{ .name }} 홈페이지 첫 화면" width="880" height="550" loading="lazy" decoding="async"></span>
+          <span class="pf-home__cap"><strong>{{ .name }}</strong><em>{{ .domain }}</em></span>
+        </a>
+      </li>
+      {{ end }}
+      {{ end }}
+    </ul>
+    <p class="pf-home__more"><a class="btn btn--brass" href="{{ "/cases/" | relURL }}">포트폴리오 전체 보기 ({{ len $sites }}곳)</a></p>
+  </div>
+</section>
+{{- end -}}

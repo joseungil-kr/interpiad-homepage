@@ -222,6 +222,28 @@ function initContactLinks() {
   }
 }
 
+function initPortfolioFilter() {
+  var buttons = document.querySelectorAll("[data-pf-filter]");
+  var cards = document.querySelectorAll("#pf-grid .pf-card");
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.dataset.pfFilter;
+      buttons.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      cards.forEach(function (card) {
+        var show = key === "all" || card.dataset.pfCat === key;
+        if (show) card.removeAttribute("hidden");
+        else card.setAttribute("hidden", "");
+      });
+    });
+  });
+}
+
 function initCertDialogs() {
   var openers = document.querySelectorAll(".js-cert-open");
   if (!openers.length) return;
@@ -243,4 +265,5 @@ document.addEventListener("DOMContentLoaded", function () {
   initReveal();
   initContactLinks();
   initCertDialogs();
+  initPortfolioFilter();
 });

@@ -1,0 +1,106 @@
+{{- $sites := .Params.portfolio_sites -}}
+{{- $cats := slice
+  (dict "key" "marketing" "label" "마케팅·포털")
+  (dict "key" "life" "label" "생활·정보")
+  (dict "key" "commerce" "label" "커머스·전문")
+  (dict "key" "case" "label" "구축 사례")
+-}}
+{{- $catLabel := dict "marketing" "마케팅·포털" "life" "생활·정보" "commerce" "커머스·전문" "case" "구축 사례" -}}
+
+{{ with .Params.direct_answer }}<div id="aeo-direct-answer" class="pf-answer">{{ . }}</div>{{ end }}
+
+<section class="pf" aria-labelledby="pf-heading">
+  <div class="pf__head">
+    <h2 id="pf-heading">{{ len $sites }}곳의 실제 화면과 확인된 기술 요소</h2>
+    <p class="pf__meta">{{ .Params.measured }} 라이브 실측 · 카테고리를 눌러 골라 보세요</p>
+  </div>
+
+  <div class="pf-filter" role="group" aria-label="포트폴리오 카테고리 필터">
+    <button type="button" class="pf-filter__btn is-active" data-pf-filter="all" aria-pressed="true">전체 <span>{{ len $sites }}</span></button>
+    {{ range $cats }}
+    {{ $n := len (where $sites "cat" .key) }}
+    <button type="button" class="pf-filter__btn" data-pf-filter="{{ .key }}" aria-pressed="false">{{ .label }} <span>{{ $n }}</span></button>
+    {{ end }}
+  </div>
+
+  <div class="pf-grid" id="pf-grid">
+    {{ range $i, $s := $sites }}
+    <article class="pf-card" id="site-{{ $s.slug }}" data-pf-cat="{{ $s.cat }}">
+      <a class="pf-card__shot" href="{{ $s.url }}" target="_blank" rel="noopener" aria-label="{{ $s.name }} 사이트 방문 (새 창)">
+        <img src="{{ printf "images/portfolio/%s.webp" $s.slug | relURL }}" alt="{{ $s.name }} 홈페이지 첫 화면 스크린샷" width="880" height="550" loading="{{ if lt $i 3 }}eager{{ else }}lazy{{ end }}" decoding="async">
+      </a>
+      <div class="pf-card__body">
+        <p class="pf-card__cat">{{ index $catLabel $s.cat }}</p>
+        <h3 class="pf-card__name">{{ $s.name }}</h3>
+        <p class="pf-card__domain">{{ $s.domain }}</p>
+        <p class="pf-card__tag">{{ $s.tag }}</p>
+        <ul class="pf-card__badges" aria-label="확인된 SEO·AEO 요소">
+          <li>robots.txt {{ $s.robots_badge }}</li>
+          <li>llms.txt {{ if $s.llms }}있음{{ else }}없음{{ end }}</li>
+          <li>sitemap {{ $s.sitemap }} URL</li>
+          <li>JSON-LD {{ $s.jsonld_badge }}</li>
+        </ul>
+        <div class="pf-card__links">
+          <a class="pf-card__visit" href="{{ $s.url }}" target="_blank" rel="noopener">사이트 방문 <span aria-hidden="true">→</span></a>
+          <span class="pf-card__check">
+            <a href="{{ $s.url }}robots.txt" target="_blank" rel="noopener" aria-label="{{ $s.name }} robots.txt (새 창)">robots.txt</a>
+            {{ if $s.llms }}<a href="{{ $s.url }}llms.txt" target="_blank" rel="noopener" aria-label="{{ $s.name }} llms.txt (새 창)">llms.txt</a>{{ end }}
+            <a href="{{ $s.url }}sitemap.xml" target="_blank" rel="noopener" aria-label="{{ $s.name }} sitemap.xml (새 창)">sitemap.xml</a>
+          </span>
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+
+  <h2 class="pf-compare__title" id="pf-compare">한눈에 비교하는 {{ len $sites }}개 사이트</h2>
+  <p class="pf__meta">2026년 12월 26일 라이브 조회 값 · 사이트 이름을 누르면 해당 사이트로 이동합니다</p>
+  <div class="pf-table-wrap" tabindex="0" role="region" aria-label="사이트별 SEO·AEO 요소 비교표 (가로로 넘겨 볼 수 있습니다)">
+    <table class="pf-table">
+      <thead>
+        <tr>
+          <th scope="col">사이트</th>
+          <th scope="col">성격</th>
+          <th scope="col">robots.txt · AI 봇</th>
+          <th scope="col">llms.txt</th>
+          <th scope="col">sitemap URL</th>
+          <th scope="col">주요 JSON-LD 타입</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $s := $sites }}
+        <tr>
+          <th scope="row"><a href="{{ $s.url }}" target="_blank" rel="noopener">{{ $s.domain }}</a></th>
+          <td>{{ $s.role }}</td>
+          <td>{{ $s.robots }}</td>
+          <td>{{ if $s.llms }}<a href="{{ $s.url }}llms.txt" target="_blank" rel="noopener">있음</a>{{ else }}없음 (404){{ end }}</td>
+          <td class="pf-num"><a href="{{ $s.url }}sitemap.xml" target="_blank" rel="noopener">{{ $s.sitemap }}</a></td>
+          <td>{{ $s.jsonld }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+  <p class="pf-table-hint">표는 좌우로 넘겨서 보실 수 있습니다.</p>
+</section>
+
+{{- $items := slice -}}
+{{- range $i, $s := $sites -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $s.name "url" $s.url "image" (printf "images/portfolio/%s.webp" $s.slug | absURL)) -}}
+{{- end -}}
+<script type="application/ld+json">
+{{ dict
+  "@context" "https://schema.org"
+  "@type" "CollectionPage"
+  "@id" (printf "%s#portfolio" .Permalink)
+  "name" .Title
+  "url" .Permalink
+  "description" .Description
+  "isPartOf" (dict "@id" "https://interpiad.com/#website")
+  "mainEntity" (dict
+    "@type" "ItemList"
+    "@id" (printf "%s#portfolio-list" .Permalink)
+    "numberOfItems" (len $sites)
+    "itemListElement" $items)
+  | jsonify | safeJS }}
+</script>
