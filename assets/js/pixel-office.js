@@ -107,6 +107,26 @@
       });
       void scope;
     });
+
+    document.querySelectorAll("[data-po-goto-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-po-goto-tab") || "";
+        var tab = id ? document.getElementById(id) : null;
+        if (tab && typeof tab.click === "function") tab.click();
+        var target = document.getElementById("prompts");
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        track("po_step_nav", { tab: id });
+      });
+    });
+  }
+
+  function initHashTab() {
+    var hash = String(location.hash || "").replace(/^#/, "");
+    if (!hash) return;
+    var panel = document.getElementById(hash);
+    if (!panel || panel.getAttribute("role") !== "tabpanel") return;
+    var tab = document.querySelector('[aria-controls="' + hash + '"]');
+    if (tab && typeof tab.click === "function") tab.click();
   }
 
   function sourceText(ctrl) {
@@ -166,22 +186,43 @@
     });
   }
 
+  function saveText(text, filename, mime) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
   function initDownload() {
     document.querySelectorAll("[data-po-download]").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        var filename = btn.getAttribute("data-po-filename") || "pixel-office.txt";
+        var item = btn.getAttribute("data-po-item") || "";
+        var fileUrl = btn.getAttribute("data-po-url");
+        if (fileUrl) {
+          fetch(fileUrl, { cache: "no-cache" }).then(function (res) {
+            if (!res.ok) throw new Error("http " + res.status);
+            return res.text();
+          }).then(function (text) {
+            saveText(text, filename, "text/markdown;charset=utf-8");
+            track("po_download", { file: filename, item: item, chars: text.length, source: "url" });
+          }).catch(function () {
+            var fallback = sourceText(btn);
+            if (!fallback) return;
+            saveText(fallback + "\n", filename, "text/plain;charset=utf-8");
+            track("po_download", { file: filename, item: item, chars: fallback.length, source: "fallback" });
+          });
+          return;
+        }
         var text = sourceText(btn);
         if (!text) return;
-        var filename = btn.getAttribute("data-po-filename") || "pixel-office.txt";
-        var blob = new Blob([text + "\n"], { type: "text/plain;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        track("po_download", { file: filename, item: btn.getAttribute("data-po-item") || "", chars: text.length });
+        saveText(text + "\n", filename, "text/plain;charset=utf-8");
+        track("po_download", { file: filename, item: item, chars: text.length });
       });
     });
   }
@@ -446,6 +487,7 @@
     initUtm();
     initCtaTracking();
     initTabs();
+    initHashTab();
     initCopy();
     initDownload();
     initDemo();
