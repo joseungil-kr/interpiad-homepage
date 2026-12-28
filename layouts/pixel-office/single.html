@@ -39,19 +39,19 @@
 
     <section class="po-live" aria-labelledby="po-live-title">
       <div class="po-live__head">
-        <h2 id="po-live-title">실제 화면 — cowork.interpiad.com/office/</h2>
-        <p class="po-live__sub">14명 통합 AI 픽셀 오피스가 30초마다 갱신됩니다. 실제 화면은 <a href="https://cowork.interpiad.com/office/" target="_blank" rel="noopener" data-po-utm data-po-cta="live-office">cowork.interpiad.com/office/</a>에서 볼 수 있습니다.</p>
+        <h2 id="po-live-title">실제 운영 화면 예시</h2>
+        <p class="po-live__sub">14명 통합 AI 픽셀 오피스가 30초마다 상태를 갱신하는 운영 화면 캡처입니다.</p>
       </div>
       <div class="po-live__frame">
         <figure class="po-live__desktop">
           {{ with $desk }}
-          <img src="{{ .RelPermalink }}" width="1280" height="900" alt="cowork.interpiad.com/office/ AI 픽셀 오피스 데스크톱 화면. 전체 14명, 작업중 11명, 자리비움 3명이 표시되어 있습니다." fetchpriority="high" decoding="async">
+          <img src="{{ .RelPermalink }}" width="1280" height="900" alt="AI 픽셀 오피스 데스크톱 화면. 전체 14명, 작업중 11명, 자리비움 3명이 표시되어 있습니다." fetchpriority="high" decoding="async">
           {{ end }}
           <figcaption>데스크톱 1280px · 전체 14 · 작업중 11 · 자리비움 3</figcaption>
         </figure>
         <figure class="po-live__mobile">
           {{ with $mob }}
-          <img src="{{ .RelPermalink }}" width="780" height="1688" alt="cowork.interpiad.com/office/ AI 픽셀 오피스 모바일 화면. 상태 배지와 오피스 장면이 한 화면에 표시되어 있습니다." loading="lazy" decoding="async">
+          <img src="{{ .RelPermalink }}" width="780" height="1688" alt="AI 픽셀 오피스 모바일 화면. 상태 배지와 오피스 장면이 한 화면에 표시되어 있습니다." loading="lazy" decoding="async">
           {{ end }}
           <figcaption>모바일 390px</figcaption>
         </figure>
