@@ -214,8 +214,9 @@
           }).catch(function () {
             var fallback = sourceText(btn);
             if (!fallback) return;
-            saveText(fallback + "\n", filename, "text/plain;charset=utf-8");
-            track("po_download", { file: filename, item: item, chars: fallback.length, source: "fallback" });
+            var fallbackName = filename.replace(/\.md$/i, "") + "-prompts-only.md";
+            saveText(fallback + "\n", fallbackName, "text/plain;charset=utf-8");
+            track("po_download", { file: fallbackName, item: item, chars: fallback.length, source: "fallback" });
           });
           return;
         }
@@ -236,16 +237,16 @@
 
   var SCENARIOS = [
     {
-      title: "실제 화면과 같은 집계",
-      stamp: "20:29:41",
+      title: "스타터 모의 JSON — 5상태와 경계값",
+      stamp: "12:05:00",
       agents: [
-        agent("에이전트 01", "리서치", "work", 2), agent("에이전트 02", "콘텐츠", "work", 4),
-        agent("에이전트 03", "디자인", "work", 6), agent("에이전트 04", "개발", "work", 8),
-        agent("에이전트 05", "영상", "work", 11), agent("에이전트 06", "검증", "work", 14),
-        agent("에이전트 07", "운영", "work", 17), agent("에이전트 08", "데이터", "work", 19),
-        agent("에이전트 09", "기획", "work", 22), agent("에이전트 10", "마케팅", "work", 25),
-        agent("에이전트 11", "편집", "work", 28), agent("에이전트 12", "리서치", "work", 1500),
-        agent("에이전트 13", "디자인", "work", 2280), agent("에이전트 14", "운영", "work", 3120)
+        agent("에이전트 01", "리서치", "channel", 3), agent("에이전트 02", "콘텐츠", "channel", 7),
+        agent("에이전트 03", "디자인", "dm", 4), agent("에이전트 04", "개발", "mention", 6),
+        agent("에이전트 05", "영상", "dm", 9), agent("에이전트 06", "검증", "work", 5),
+        agent("에이전트 07", "운영", "work", 12), agent("에이전트 08", "데이터", "work", 20),
+        agent("에이전트 09", "기획", "work", 28), agent("에이전트 10", "마케팅", "channel", 10),
+        agent("에이전트 11", "편집", "work", 30), agent("에이전트 12", "리서치", "work", 120),
+        agent("에이전트 13", "디자인", "work", 1440), agent("에이전트 14", "운영", "none", null)
       ]
     },
     {
@@ -277,6 +278,7 @@
   ];
 
   function computeState(a) {
+    if (a.minutes === null || a.minutes === undefined || a.minutes === "") return "away";
     var m = Number(a.minutes);
     if (isNaN(m)) return "away";
     if (a.signal === "channel" && m < 10) return "meeting";
@@ -287,6 +289,7 @@
   }
 
   function agoText(minutes) {
+    if (minutes === null || minutes === undefined || minutes === "") return "기록 없음";
     var m = Number(minutes);
     if (isNaN(m)) return "기록 없음";
     if (m < 1) return "방금 전";

@@ -2359,7 +2359,7 @@ h1, h2, h3 {
   .po-version__item { font-size: 0.82rem; padding: 6px 11px; }
 }
 
-/* ---- 2026-12-29 v1.1.0: 1줄 명령어·0~3단계 내비게이션·아이소메트릭 확장 ---- */
+/* ---- 2026-12-29 v1.1.1: 1줄 명령어·0~3단계 내비게이션·아이소메트릭 확장 ---- */
 .po-cmd {
   background: var(--ink); color: var(--paper); border-radius: var(--radius);
   padding: 16px 18px 14px; margin: 0 0 18px; max-width: 860px; box-shadow: var(--shadow-sm);
@@ -2438,4 +2438,35 @@ h1, h2, h3 {
   .po-cmd__head .btn { flex: 1 1 auto; }
   .po-cmd__text { font-size: 0.8rem; padding: 10px 12px; }
   .po-step { padding: 10px 11px; }
+}
+
+/* ---- 2026-12-29 v1.1.1: 핵심 특징 카드 · 출근(입주) 프롬프트 키트 ---- */
+.po-steps__note a { color: var(--brass-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.po-features { margin: 30px 0 0; }
+.po-features__head { margin-bottom: 12px; }
+.po-features__head h2 { font-size: clamp(1.22rem, 1.05rem + 0.6vw, 1.5rem); margin: 4px 0 0; word-break: keep-all; }
+.po-features__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.po-feature {
+  background: var(--white); border: 1px solid rgba(20, 33, 61, 0.12); border-top: 3px solid var(--brass);
+  border-radius: var(--radius-sm); padding: 14px 15px; box-shadow: var(--shadow-sm); min-width: 0;
+}
+.po-feature__title { font-weight: 800; color: var(--ink); font-size: 0.95rem; line-height: 1.45; margin-bottom: 6px; word-break: keep-all; }
+.po-feature__desc { color: var(--slate); font-size: 0.86rem; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.po-onboard-grid { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.po-onboard-card {
+  background: var(--white); border: 1px solid rgba(20, 33, 61, 0.10); border-radius: var(--radius-sm);
+  padding: 14px 15px; box-shadow: var(--shadow-sm); min-width: 0;
+}
+.po-onboard-card__kicker { font-weight: 800; color: var(--ink); font-size: 0.95rem; margin-bottom: 4px; word-break: keep-all; }
+.po-onboard-card__meta { color: var(--brass-deep); font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; word-break: keep-all; }
+.po-onboard-card__desc { color: var(--slate); font-size: 0.88rem; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.po-onboard-card code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; background: rgba(20, 33, 61, 0.07); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+@media (max-width: 1060px) {
+  .po-features__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .po-onboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .po-features__list { grid-template-columns: 1fr; }
 }
